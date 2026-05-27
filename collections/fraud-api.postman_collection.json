@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Fraud API",
+    "description": "Card Processor - Fraud Detection Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" },
+    { "key": "alertId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Evaluate Transaction Risk",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/evaluate",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "evaluate"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardId\": \"{{$guid}}\",\n  \"accountId\": \"{{accountId}}\",\n  \"merchantId\": \"MERCHANT-001\",\n  \"amount\": 5000.00,\n  \"currency\": \"BRL\",\n  \"mcc\": \"5411\",\n  \"merchantCountry\": \"BR\",\n  \"transactionType\": \"PURCHASE\",\n  \"channel\": \"E_COMMERCE\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Fraud Alert by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/alerts/:alertId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "alerts", ":alertId"],
+          "variable": [
+            { "key": "alertId", "value": "{{alertId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Fraud Alerts",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/alerts?status=OPEN&severity=HIGH&page=0&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "alerts"],
+          "query": [
+            { "key": "status", "value": "OPEN" },
+            { "key": "severity", "value": "HIGH" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "20" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resolve Fraud Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/alerts/:alertId/resolve",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "alerts", ":alertId", "resolve"],
+          "variable": [
+            { "key": "alertId", "value": "{{alertId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resolution\": \"FALSE_POSITIVE\",\n  \"notes\": \"Transação legítima confirmada pelo cliente\",\n  \"resolvedBy\": \"analyst@cardprocessor.com\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Block Card by Fraud",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/alerts/:alertId/block-card",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "alerts", ":alertId", "block-card"],
+          "variable": [
+            { "key": "alertId", "value": "{{alertId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"CONFIRMED_FRAUD\",\n  \"blockedBy\": \"analyst@cardprocessor.com\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Risk Score for Account",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/accounts/:accountId/risk-score",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "accounts", ":accountId", "risk-score"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Fraud Rule",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/rules",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "rules"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"High Value International\",\n  \"condition\": \"amount > 3000 AND merchantCountry != 'BR'\",\n  \"action\": \"FLAG_HIGH\",\n  \"enabled\": true\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Fraud Rules",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/fraud/rules?enabled=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "fraud", "rules"],
+          "query": [
+            { "key": "enabled", "value": "true" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

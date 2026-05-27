@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Credit Limit API",
+    "description": "Card Processor - Credit Limit Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Get Credit Limit",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Set Credit Limit",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"totalLimit\": 5000.00,\n  \"currency\": \"BRL\",\n  \"reason\": \"INITIAL_ASSIGNMENT\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Increase Credit Limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit/increase",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit", "increase"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"increaseAmount\": 2000.00,\n  \"currency\": \"BRL\",\n  \"reason\": \"GOOD_PAYMENT_HISTORY\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Decrease Credit Limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit/decrease",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit", "decrease"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decreaseAmount\": 1000.00,\n  \"currency\": \"BRL\",\n  \"reason\": \"RISK_REASSESSMENT\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reserve Limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit/reserve",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit", "reserve"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorizationId\": \"{{$guid}}\",\n  \"amount\": 150.00,\n  \"currency\": \"BRL\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Release Limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit/release",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit", "release"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorizationId\": \"{{$guid}}\",\n  \"amount\": 150.00,\n  \"currency\": \"BRL\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Limit History",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/credit-limit/history?page=0&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "credit-limit", "history"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "20" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

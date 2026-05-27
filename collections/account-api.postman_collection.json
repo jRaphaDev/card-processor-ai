@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Account API",
+    "description": "Card Processor - Customer Account Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"João Silva\",\n  \"document\": \"123.456.789-00\",\n  \"documentType\": \"CPF\",\n  \"email\": \"joao.silva@email.com\",\n  \"phone\": \"+5511999990000\",\n  \"address\": {\n    \"street\": \"Rua das Flores, 100\",\n    \"city\": \"São Paulo\",\n    \"state\": \"SP\",\n    \"zipCode\": \"01001-000\",\n    \"country\": \"BR\"\n  }\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Account by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Account",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"joao.novo@email.com\",\n  \"phone\": \"+5511888880000\",\n  \"address\": {\n    \"street\": \"Av Paulista, 1000\",\n    \"city\": \"São Paulo\",\n    \"state\": \"SP\",\n    \"zipCode\": \"01310-100\",\n    \"country\": \"BR\"\n  }\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Block Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/block",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "block"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"FRAUD_SUSPICION\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unblock Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/unblock",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "unblock"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"CLEARED_BY_ANALYSIS\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Accounts",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts?page=0&size=20&status=ACTIVE",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "20" },
+            { "key": "status", "value": "ACTIVE" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

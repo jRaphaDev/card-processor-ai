@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Billing API",
+    "description": "Card Processor - Billing / Invoice Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" },
+    { "key": "invoiceId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Get Current Invoice",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/invoices/current",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "invoices", "current"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Invoice by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/invoices/:invoiceId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "invoices", ":invoiceId"],
+          "variable": [
+            { "key": "invoiceId", "value": "{{invoiceId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Invoices by Account",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/accounts/:accountId/invoices?page=0&size=12",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "accounts", ":accountId", "invoices"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "12" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Invoice Transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/invoices/:invoiceId/transactions?page=0&size=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "invoices", ":invoiceId", "transactions"],
+          "variable": [
+            { "key": "invoiceId", "value": "{{invoiceId}}" }
+          ],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "50" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Pay Invoice (Full)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/invoices/:invoiceId/payments",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "invoices", ":invoiceId", "payments"],
+          "variable": [
+            { "key": "invoiceId", "value": "{{invoiceId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 3200.50,\n  \"currency\": \"BRL\",\n  \"paymentType\": \"FULL\",\n  \"paymentMethod\": \"BOLETO\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Pay Invoice (Minimum)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/invoices/:invoiceId/payments",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "invoices", ":invoiceId", "payments"],
+          "variable": [
+            { "key": "invoiceId", "value": "{{invoiceId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 480.07,\n  \"currency\": \"BRL\",\n  \"paymentType\": \"MINIMUM\",\n  \"paymentMethod\": \"PIX\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generate Invoice PDF",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/pdf" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/invoices/:invoiceId/pdf",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "invoices", ":invoiceId", "pdf"],
+          "variable": [
+            { "key": "invoiceId", "value": "{{invoiceId}}" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

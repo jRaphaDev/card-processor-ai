@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Transaction API",
+    "description": "Card Processor - Transaction Lifecycle Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" },
+    { "key": "transactionId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Get Transaction by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/transactions/:transactionId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "transactions", ":transactionId"],
+          "variable": [
+            { "key": "transactionId", "value": "{{transactionId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Transactions by Account",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/transactions?accountId={{accountId}}&startDate=2025-01-01&endDate=2025-01-31&page=0&size=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "transactions"],
+          "query": [
+            { "key": "accountId", "value": "{{accountId}}" },
+            { "key": "startDate", "value": "2025-01-01" },
+            { "key": "endDate", "value": "2025-01-31" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "50" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Transactions by Card",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/transactions?cardId={{$guid}}&page=0&size=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "transactions"],
+          "query": [
+            { "key": "cardId", "value": "{{$guid}}" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "50" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Dispute Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/transactions/:transactionId/dispute",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "transactions", ":transactionId", "dispute"],
+          "variable": [
+            { "key": "transactionId", "value": "{{transactionId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"UNAUTHORIZED_PURCHASE\",\n  \"description\": \"Não reconheço esta compra\",\n  \"requestedBy\": \"CUSTOMER\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refund Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/transactions/:transactionId/refund",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "transactions", ":transactionId", "refund"],
+          "variable": [
+            { "key": "transactionId", "value": "{{transactionId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refundAmount\": 150.00,\n  \"currency\": \"BRL\",\n  \"reason\": \"MERCHANT_REFUND\"\n}"
+        }
+      },
+      "response": []
+    }
+  ]
+}

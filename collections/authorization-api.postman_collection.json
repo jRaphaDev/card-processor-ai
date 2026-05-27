@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Authorization API",
+    "description": "Card Processor - Authorization Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "cardId", "value": "{{$guid}}" },
+    { "key": "accountId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Authorize Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/authorizations",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "authorizations"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardId\": \"{{cardId}}\",\n  \"accountId\": \"{{accountId}}\",\n  \"merchantId\": \"MERCHANT-001\",\n  \"amount\": 150.00,\n  \"currency\": \"BRL\",\n  \"mcc\": \"5411\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Authorization by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/authorizations/:authorizationId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "authorizations", ":authorizationId"],
+          "variable": [
+            { "key": "authorizationId", "value": "{{$guid}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Capture Authorization",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/authorizations/:authorizationId/capture",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "authorizations", ":authorizationId", "capture"],
+          "variable": [
+            { "key": "authorizationId", "value": "{{$guid}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"captureAmount\": 150.00,\n  \"currency\": \"BRL\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reverse Authorization",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/authorizations/:authorizationId/reversal",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "authorizations", ":authorizationId", "reversal"],
+          "variable": [
+            { "key": "authorizationId", "value": "{{$guid}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"CUSTOMER_REQUEST\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Authorizations by Account",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/authorizations?accountId={{accountId}}&status=PENDING&page=0&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "authorizations"],
+          "query": [
+            { "key": "accountId", "value": "{{accountId}}" },
+            { "key": "status", "value": "PENDING" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "20" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

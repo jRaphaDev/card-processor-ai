@@ -1,0 +1,11 @@
+.openapi-generator-ignore
+apis/DefaultApi.ts
+apis/index.ts
+docs/AuthorizationRequest.md
+docs/AuthorizationResponse.md
+docs/DefaultApi.md
+index.ts
+models/AuthorizationRequest.ts
+models/AuthorizationResponse.ts
+models/index.ts
+runtime.ts

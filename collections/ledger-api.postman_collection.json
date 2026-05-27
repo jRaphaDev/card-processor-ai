@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Ledger API",
+    "description": "Card Processor - Ledger (accounting) Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" },
+    { "key": "entryId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Get Ledger Entry by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/ledger/entries/:entryId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "ledger", "entries", ":entryId"],
+          "variable": [
+            { "key": "entryId", "value": "{{entryId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Ledger Entries by Account",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/ledger/entries?accountId={{accountId}}&startDate=2025-01-01&endDate=2025-01-31&page=0&size=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "ledger", "entries"],
+          "query": [
+            { "key": "accountId", "value": "{{accountId}}" },
+            { "key": "startDate", "value": "2025-01-01" },
+            { "key": "endDate", "value": "2025-01-31" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "50" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Account Balance",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/ledger/accounts/:accountId/balance",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "ledger", "accounts", ":accountId", "balance"],
+          "variable": [
+            { "key": "accountId", "value": "{{accountId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Manual Adjustment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/ledger/entries",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "ledger", "entries"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": \"{{accountId}}\",\n  \"type\": \"CREDIT\",\n  \"amount\": 50.00,\n  \"currency\": \"BRL\",\n  \"description\": \"Manual credit adjustment - fee reversal\",\n  \"referenceId\": \"ADJ-2025-001\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Reconciliation Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/ledger/reconciliation?date=2025-01-15",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "ledger", "reconciliation"],
+          "query": [
+            { "key": "date", "value": "2025-01-15" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

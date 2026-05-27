@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "Card API",
+    "description": "Card Processor - Card Management Service endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accountId", "value": "{{$guid}}" },
+    { "key": "cardId", "value": "{{$guid}}" }
+  ],
+  "item": [
+    {
+      "name": "Issue Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": \"{{accountId}}\",\n  \"cardholderName\": \"JOAO SILVA\",\n  \"type\": \"CREDIT\",\n  \"brand\": \"VISA\",\n  \"billingDay\": 10\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Card by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards/:cardId",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards", ":cardId"],
+          "variable": [
+            { "key": "cardId", "value": "{{cardId}}" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Cards by Account",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards?accountId={{accountId}}&status=ACTIVE&page=0&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards"],
+          "query": [
+            { "key": "accountId", "value": "{{accountId}}" },
+            { "key": "status", "value": "ACTIVE" },
+            { "key": "page", "value": "0" },
+            { "key": "size", "value": "20" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activate Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards/:cardId/activate",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards", ":cardId", "activate"],
+          "variable": [
+            { "key": "cardId", "value": "{{cardId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lastFourDigits\": \"1234\",\n  \"cvv\": \"123\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Block Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards/:cardId/block",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards", ":cardId", "block"],
+          "variable": [
+            { "key": "cardId", "value": "{{cardId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"LOST\",\n  \"requestedBy\": \"CUSTOMER\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unblock Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards/:cardId/unblock",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards", ":cardId", "unblock"],
+          "variable": [
+            { "key": "cardId", "value": "{{cardId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"CUSTOMER_REQUEST\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards/:cardId/cancel",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards", ":cardId", "cancel"],
+          "variable": [
+            { "key": "cardId", "value": "{{cardId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"ACCOUNT_CLOSURE\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reissue Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/cards/:cardId/reissue",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "cards", ":cardId", "reissue"],
+          "variable": [
+            { "key": "cardId", "value": "{{cardId}}" }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"DAMAGED\"\n}"
+        }
+      },
+      "response": []
+    }
+  ]
+}

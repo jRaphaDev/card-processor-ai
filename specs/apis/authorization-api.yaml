@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Authorization API
+  version: 1.0.0
+paths:
+  /v1/authorizations:
+    post:
+      summary: Authorize credit card transaction
+      operationId: authorizeTransaction
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorizationRequest'
+      responses:
+        '200':
+          description: Authorization decision
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationResponse'
+components:
+  schemas:
+    AuthorizationRequest:
+      type: object
+      required: [cardId, accountId, merchantId, amount, currency, mcc]
+      properties:
+        cardId:
+          type: string
+          format: uuid
+        accountId:
+          type: string
+          format: uuid
+        merchantId:
+          type: string
+        amount:
+          type: number
+          format: decimal
+        currency:
+          type: string
+          example: BRL
+        mcc:
+          type: string
+    AuthorizationResponse:
+      type: object
+      required: [authorizationId, decision]
+      properties:
+        authorizationId:
+          type: string
+          format: uuid
+        decision:
+          type: string
+          enum: [APPROVED, DECLINED]
+        reasonCode:
+          type: string

@@ -1,0 +1,22 @@
+pipeline:
+  name: card-processor-pr-validation
+  stages:
+    - name: lint
+      type: ci
+    - name: unit-tests
+      type: ci
+    - name: architecture-tests
+      type: ci
+    - name: contract-tests
+      type: ci
+    - name: security-scan
+      type: security
+    - name: build-images
+      type: ci
+    - name: ai-review-summary
+      type: ai
+  quality_gates:
+    - no_critical_vulnerabilities
+    - tests_must_pass
+    - no_sensitive_logs
+    - openapi_no_breaking_changes
